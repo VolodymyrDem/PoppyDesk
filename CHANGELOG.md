@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0
+
+- **Camera** (beta): press ⌥⌘C, or pick **Camera** in the Quick Wheel, and your camera slides out of the notch, right under the lens, so you look at whoever you're talking to while you see yourself. It's as wide as the notch, and wider while the notch shows music or a timer.
+- **Camera**: pinch on the picture to zoom, drag two fingers to look around, double-click to zoom back out. Four sizes, from the notch's own width to large.
+- **Camera**: take photos, with a 3-second timer and a flash that turns the screen white at full brightness to light your face. Photos go to Pictures › PoppyDesk and onto the notch's shelf.
+- **Camera**: while a call or a Telegram video message has the camera on, a bubble by the notch offers to show you, or it comes out by itself if you choose, and goes again when that app's done with the camera.
+- **Camera**: kept out of screen sharing and recordings, so only you see it.
+- **Notch**: the camera mirror on Home is gone; the Camera module takes its place.
+
 ## 0.6.1
 
 - **Notch**: files on the shelf from Desktop, Documents or Downloads keep their preview after a restart, instead of showing the icon of their kind. Previews are kept from the next time you add a file.
