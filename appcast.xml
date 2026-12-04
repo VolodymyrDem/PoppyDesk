@@ -6,6 +6,15 @@
     <description>PoppyDesk updates</description>
     <language>en</language>
     <item>
+      <title>Version 0.7.0</title>
+      <pubDate>Fri, 04 Dec 2026 23:10:41 GMT</pubDate>
+      <sparkle:version>65</sparkle:version>
+      <sparkle:shortVersionString>0.7.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li><b>Camera</b> (beta): press ⌥⌘C, or pick <b>Camera</b> in the Quick Wheel, and your camera slides out of the notch, right under the lens, so you look at whoever you&#x27;re talking to while you see yourself. It&#x27;s as wide as the notch, and wider while the notch shows music or a timer.</li><li><b>Camera</b>: pinch on the picture to zoom, drag two fingers to look around, double-click to zoom back out. Four sizes, from the notch&#x27;s own width to large.</li><li><b>Camera</b>: take photos, with a 3-second timer and a flash that turns the screen white at full brightness to light your face. Photos go to Pictures › PoppyDesk and onto the notch&#x27;s shelf.</li><li><b>Camera</b>: while a call or a Telegram video message has the camera on, a bubble by the notch offers to show you, or it comes out by itself if you choose, and goes again when that app&#x27;s done with the camera.</li><li><b>Camera</b>: kept out of screen sharing and recordings, so only you see it.</li><li><b>Notch</b>: the camera mirror on Home is gone; the Camera module takes its place.</li></ul>]]></description>
+      <enclosure url="https://github.com/VolodymyrDem/PoppyDesk/releases/download/v0.7.0/PoppyDesk.dmg" type="application/octet-stream" sparkle:edSignature="uxJ+4MPDdv9KGV+QhJJiEi6ZscHBzoCZeJo0ZGIxMbI4Ikcn5o0N8OT9gABFLZ9PUqeXQyVY3dZeLGVc0/MwDw==" length="14429762"/>
+    </item>
+    <item>
       <title>Version 0.6.1</title>
       <pubDate>Fri, 27 Nov 2026 09:39:51 GMT</pubDate>
       <sparkle:version>64</sparkle:version>
