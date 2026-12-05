@@ -373,10 +373,15 @@ section.alt { background: var(--bg-2); --card: var(--bg-3); }
 .numpad-shot .pane { place-items: start center; height: 340px; }
 .numpad-shot .pane img { width: 244px; height: auto; }
 .numpad-shot figcaption { align-self: center; }
+.camera-shot { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.camera-shot .pane { order: 2; place-items: start center; height: 300px; }
+.camera-shot .pane img { width: 338px; height: auto; }
+.camera-shot figcaption { align-self: center; }
 @media (max-width: 820px) {
   .shots { grid-template-columns: 1fr; }
   .wheel-shot { grid-row: auto; }
-  .numpad-shot { grid-template-columns: 1fr; }
+  .numpad-shot, .camera-shot { grid-template-columns: 1fr; }
+  .camera-shot .pane { order: 0; }
 }
 
 /* Split sections */
