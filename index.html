@@ -391,10 +391,17 @@
       let target = 0, current = 0, drawn = -1, dirty = true, dir = 1, last = 0, speed = 0;
       // Neighbouring frames are only a few pixels apart, so when scrolling fast it may go past up to this
       // many that aren't decoded yet, rather than wait for each.
-      const SKIP = 6;
+      const SKIP = 12;
       // How many frames apart the ones it decodes are: every one when slow, fewer when fast, as only
-      // one per screen refresh can show anyway.
-      const stride = () => Math.min(Math.max(Math.round(speed * 12), 1), SKIP);
+      // one per screen refresh can show anyway. Only 1, 2, 4 or 8, and slow to change, so each grid holds
+      // the coarser ones and the frames already decoded stay of use when the speed changes.
+      let k = 1;
+      const pace = () => {
+        const want = speed * 12;
+        while (k < 8 && want > k * 1.5) k *= 2;
+        while (k > 1 && want < k * 0.6) k /= 2;
+      };
+      const stride = () => k;
       // The fetched frames to have decoded, the most needed first: on from here the way you're going, then back.
       const wanted = () => {
         const out = [], c = dir > 0 ? Math.floor(current) : Math.ceil(current), k = stride();
@@ -426,13 +433,24 @@
         }
       } catch { workers.length = 0; }
       let turn = 0;
+      // The wanted ones, and those already decoded among them that are off its grid, the nearest first,
+      // so a change of speed doesn't throw away what's ready.
+      const kept = want => {
+        const keep = new Set(want);
+        if (!want.length) return keep;
+        const lo = Math.min(...want), hi = Math.max(...want);
+        [...ready.keys()].filter(i => !keep.has(i) && i >= lo && i <= hi)
+          .sort((a, b) => Math.abs(a - current) - Math.abs(b - current))
+          .slice(0, KEEP >> 1).forEach(i => keep.add(i));
+        return keep;
+      };
       const decoded = (i, bmp) => {
         decoding.delete(i);
-        if (wanted().includes(i)) { ready.set(i, bmp); dirty = true; } else bmp.close();
+        if (kept(wanted()).has(i) || !ready.size) { ready.set(i, bmp); dirty = true; } else bmp.close();
         decode(); wake();
       };
       const decode = () => {
-        const want = wanted(), keep = new Set(want);
+        const want = wanted(), keep = kept(want);
         for (const [i, bmp] of ready) if (!keep.has(i)) { bmp.close(); ready.delete(i); }
         for (const i of want) {
           if (decoding.size >= (workers.length ? workers.length * 2 : 4)) break;
@@ -546,6 +564,7 @@
         // Frames a millisecond the scroll is going through, smoothed.
         speed += (Math.abs(target - prevTarget) / Math.max(dt, 1) - speed) * 0.3;
         prevTarget = target;
+        pace();
         // Eases towards the scroll at the same pace on any screen's refresh rate.
         let next = still ? target : current + (target - current) * (1 - Math.exp(-dt / 70));
         if (Math.abs(target - next) < 0.01) next = target;
@@ -567,7 +586,7 @@
         else {
           running = false; last = 0;
           // At rest, every frame around it is wanted again, so it stands sharp.
-          if (speed) { speed = 0; decode(); }
+          if (speed) { speed = 0; k = 1; decode(); }
         }
       };
       let running = false;
