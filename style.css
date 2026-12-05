@@ -195,7 +195,6 @@ a.lg-button[data-variant="filled"] { --lg-button-fill: var(--coral); }
 @media (max-aspect-ratio: 1/1) {
   .film .scrim { height: 55%; }
   .film .cap { bottom: var(--s-600); }
-  .film .cap:not(.top) { bottom: auto; top: calc(var(--shot-end, 50%) + var(--s-500)); }
   .film .cap.top { top: var(--s-800); }
 }
 
