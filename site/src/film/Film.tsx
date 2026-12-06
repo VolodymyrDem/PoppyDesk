@@ -34,7 +34,7 @@ export const LAST_FRAME = FRAMES - 1;
 const SCREENS = (PACE.reduce((a, b) => a + b, 0) / FULL) * FULL_SCREENS;
 
 /** Bump when the frames are rendered again, so no browser mixes in ones it kept from before. */
-const CUT = 5;
+const CUT = 6;
 
 /**
  * Rendered frames of a MacBook, scrubbed by scrolling, with words for each scene. Children are the
