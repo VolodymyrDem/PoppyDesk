@@ -104,10 +104,6 @@ b { font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
 
 /* The film */
 .film { position: relative; background: #000; }
-.film::after {
-  content: ''; position: absolute; inset: auto 0 0; height: 160px;
-  background: linear-gradient(#000, var(--color-background-body)); pointer-events: none;
-}
 .film-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .film-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .film-scrim { position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgb(0 0 0 / 0.75)); pointer-events: none; }
