@@ -92,7 +92,14 @@ b { font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
 .notch-links a:hover { color: var(--color-text-primary); background: var(--color-overlay-hover); }
 @media (max-width: 720px) {
   .notch-links { display: none; }
-  .notch-nav { gap: 16px; }
+  /* Phones have no notch to echo: a pill floating just under the top edge. */
+  .notch-nav {
+    gap: 16px; top: max(10px, env(safe-area-inset-top)); height: 44px; padding: 0 8px 0 11px;
+    border-radius: 999px; clip-path: none;
+    box-shadow: 0 0 0 1px rgb(239 233 222 / 0.1), 0 8px 24px rgb(0 0 0 / 0.35);
+  }
+  .notch-nav::before, .notch-nav::after { content: none; }
+  .notch-nav [data-astryx-pressable] { border-radius: 999px; }
 }
 
 /* The film */

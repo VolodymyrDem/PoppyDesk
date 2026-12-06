@@ -66,7 +66,7 @@ export function App() {
           <div className="cap" data-from={frameOf(1065)} data-to={frameOf(1230)}>
             <Heading level={2} justify="center">A mirror in the notch</Heading>
             <Text type="large" color="secondary" justify="center" textWrap="balance" as="p">
-              Press <Keys keys="⌥⌘C" /> to check yourself before a call. The camera is on only while you look.
+              Press <Keys keys="⌥Space" /> to check yourself before a call. The camera is on only while you look.
             </Text>
           </div>
           <div className="cap" data-from={frameOf(1300)} data-to={frameOf(1385)}>

@@ -1,8 +1,8 @@
 import {useEffect, useRef, useState} from 'react';
-// The figure is written for hairline-create's bench (`figures/stays.js`), on its kernel, unchanged;
+// The figure is written for hairline-create's bench (`figures/*.js`), on its kernel, unchanged;
 // both are run here as they are, so the bench and the page draw the same thing.
 import kernel from '../../figures/kernel.js?raw';
-import stays from '../../figures/stays.js?raw';
+import cabinet from '../../figures/cabinet.js?raw';
 import poppy from '../../figures/poppy.js?raw';
 
 type Figure = {
@@ -19,12 +19,12 @@ const load = (source: string) => {
 };
 
 /**
- * Stays: files rise from a laptop toward a cloud that isn't there, stop short and fall back. Under a
+ * Cabinet: a card catalogue of what PoppyDesk keeps; the drawer under the pointer slides out. Under a
  * finger, where nothing hovers, an unseen pointer walks its tour until someone touches it.
  */
-export function Stays() {
-  return <HairlineFigure source={stays} name="stays"
-    label="A laptop with three files on it, and a cloud drawn only as a dashed outline. The files rise toward it, stop short and fall back: nothing leaves your Mac." />;
+export function Cabinet() {
+  return <HairlineFigure source={cabinet} name="cabinet"
+    label="A card catalogue cabinet of nine drawers drawn in fine lines. The drawer under the pointer slides out to show the index cards filed in it: everything PoppyDesk keeps stays in the cabinet, on your Mac." />;
 }
 
 /** PoppyDesk's poppy in a breeze: the stem leans away from the pointer and the nearest petals swing. */

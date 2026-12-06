@@ -61,9 +61,9 @@ export const MODULES: Module[] = [
     more: 'Press ⌥⌘N or double tap a corner of the trackpad, and keys come out of the notch for its right half to type. Lay out your own: digits, apps, media and shortcuts, on pages you swipe between.',
   },
   {
-    id: 'camera', name: 'Camera', icon: 'icon-camera.png', keys: '⌥⌘C', isBeta: true,
+    id: 'camera', name: 'Camera', icon: 'icon-camera.png', keys: '⌥Space', isBeta: true,
     line: 'A mirror right under the lens',
-    more: 'Press ⌥⌘C and your camera slides out of the notch, right under the lens, so you look at whoever you’re talking to. Pinch to zoom and take a photo with the screen as a flash. It stays out of screen sharing.',
+    more: 'Press ⌥Space and your camera slides out of the notch, right under the lens, so you look at whoever you’re talking to. Pinch to zoom and take a photo with the screen as a flash. It stays out of screen sharing.',
   },
   {
     id: 'history', name: 'Clipboard History', icon: 'icon-history.png', keys: '⇧⌘V',

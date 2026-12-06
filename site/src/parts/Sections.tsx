@@ -5,7 +5,7 @@ import {Card} from '@astryxdesign/core/Card';
 import {CodeBlock} from '@astryxdesign/core/CodeBlock';
 import {Collapsible, CollapsibleGroup} from '@astryxdesign/core/Collapsible';
 import {Link} from '@astryxdesign/core/Link';
-import {Poppy, Stays} from './Stays';
+import {Cabinet, Poppy} from './Figures';
 import {FAQ, FEEDBACK, INSTALL_LINE, MODULES, PRICE, RELEASES, DOWNLOAD} from '../content';
 import {GetButton, Meta} from './bits';
 
@@ -29,7 +29,7 @@ export function Privacy() {
           <Link href="privacy.html">Read the privacy policy</Link>
         </VStack>
         <figure className="figure">
-          <Stays />
+          <Cabinet />
         </figure>
       </div>
     </section>

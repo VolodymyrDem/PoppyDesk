@@ -1,5 +1,5 @@
-import {Button} from '@astryxdesign/core/Button';
-import {DOWNLOAD, PRICE} from '../content';
+import {PRICE} from '../content';
+import {GetButton} from './bits';
 
 const LINKS = [
   ['#modules', 'Modules'],
@@ -19,7 +19,7 @@ export function NotchNav() {
       <nav className="notch-links" aria-label="Main">
         {LINKS.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
       </nav>
-      <Button variant="primary" size="sm" label={PRICE ? 'Buy' : 'Download'} href={PRICE ? PRICE.buyUrl : DOWNLOAD} />
+      <GetButton size="sm" label={PRICE ? 'Buy' : 'Download'} short />
     </header>
   );
 }
