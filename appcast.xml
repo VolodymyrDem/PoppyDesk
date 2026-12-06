@@ -6,6 +6,15 @@
     <description>PoppyDesk updates</description>
     <language>en</language>
     <item>
+      <title>Version 0.7.1</title>
+      <pubDate>Sun, 06 Dec 2026 00:25:49 GMT</pubDate>
+      <sparkle:version>68</sparkle:version>
+      <sparkle:shortVersionString>0.7.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li><b>Camera</b> and <b>Trackpad NumPad</b>: they grow out of the notch as one shape with it, with no gap or step at its edges, and move with it frame by frame while it widens or narrows for music or a timer.</li><li><b>Camera</b> and <b>Trackpad NumPad</b>: open one while the other is out and the first tucks back into the notch, then comes back out when the second goes.</li><li><b>Camera</b>: pinch or scroll over the picture to zoom while it&#x27;s in the notch, and drag two fingers to look around.</li><li><b>Notch</b>: the <b>Move menu bar icons out of the way</b> setting is gone.</li></ul>]]></description>
+      <enclosure url="https://github.com/VolodymyrDem/PoppyDesk/releases/download/v0.7.1/PoppyDesk.dmg" type="application/octet-stream" sparkle:edSignature="S8OZUfY6I29KABxN8aj9cSsH5YnWHkhFuq0xNNuKXTHgUGxWIfep3HLfQF8n0b08Sy9JUvH1ceicaNGai8z0AA==" length="14567192"/>
+    </item>
+    <item>
       <title>Version 0.7.0</title>
       <pubDate>Fri, 04 Dec 2026 23:10:41 GMT</pubDate>
       <sparkle:version>65</sparkle:version>
