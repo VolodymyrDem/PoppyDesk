@@ -1,0 +1,182 @@
+{
+  "innerRadius" : 48,
+  "pages" : [
+    [
+      {
+        "end" : 3.6651914291880918,
+        "pageStep" : -1,
+        "start" : 3.1415926535897931,
+        "title" : "Previous Page"
+      },
+      {
+        "end" : 4.7123889803846897,
+        "pageStep" : 0,
+        "start" : 3.6651914291880918,
+        "title" : "Quieter"
+      },
+      {
+        "end" : 5.7595865315812871,
+        "pageStep" : 0,
+        "start" : 4.7123889803846897,
+        "title" : "Previous"
+      },
+      {
+        "end" : 6.8067840827778845,
+        "pageStep" : 0,
+        "start" : 5.7595865315812871,
+        "title" : "Play"
+      },
+      {
+        "end" : 7.8539816339744819,
+        "pageStep" : 0,
+        "start" : 6.8067840827778845,
+        "title" : "Next"
+      },
+      {
+        "end" : 8.9011791851710811,
+        "pageStep" : 0,
+        "start" : 7.8539816339744828,
+        "title" : "Louder"
+      },
+      {
+        "end" : 9.4247779607693793,
+        "pageStep" : 1,
+        "start" : 8.9011791851710811,
+        "title" : "Next Page"
+      }
+    ],
+    [
+      {
+        "end" : 3.6651914291880918,
+        "pageStep" : -1,
+        "start" : 3.1415926535897931,
+        "title" : "Previous Page"
+      },
+      {
+        "end" : 4.7123889803846897,
+        "pageStep" : 0,
+        "start" : 3.6651914291880918,
+        "title" : "Dimmer"
+      },
+      {
+        "end" : 5.7595865315812871,
+        "pageStep" : 0,
+        "start" : 4.7123889803846897,
+        "title" : "Mission"
+      },
+      {
+        "end" : 6.8067840827778845,
+        "pageStep" : 0,
+        "start" : 5.7595865315812871,
+        "title" : "Spotlight"
+      },
+      {
+        "end" : 7.8539816339744819,
+        "pageStep" : 0,
+        "start" : 6.8067840827778845,
+        "title" : "Apps"
+      },
+      {
+        "end" : 8.9011791851710811,
+        "pageStep" : 0,
+        "start" : 7.8539816339744828,
+        "title" : "Brighter"
+      },
+      {
+        "end" : 9.4247779607693793,
+        "pageStep" : 1,
+        "start" : 8.9011791851710811,
+        "title" : "Next Page"
+      }
+    ],
+    [
+      {
+        "end" : 3.6651914291880918,
+        "pageStep" : -1,
+        "start" : 3.1415926535897931,
+        "title" : "Previous Page"
+      },
+      {
+        "end" : 4.7123889803846897,
+        "pageStep" : 0,
+        "start" : 3.6651914291880918,
+        "title" : "Clipboard"
+      },
+      {
+        "end" : 5.7595865315812871,
+        "pageStep" : 0,
+        "start" : 4.7123889803846897,
+        "title" : "Shelf"
+      },
+      {
+        "end" : 6.8067840827778845,
+        "pageStep" : 0,
+        "start" : 5.7595865315812871,
+        "title" : "Awake"
+      },
+      {
+        "end" : 7.8539816339744819,
+        "pageStep" : 0,
+        "start" : 6.8067840827778845,
+        "title" : "Battery"
+      },
+      {
+        "end" : 8.9011791851710811,
+        "pageStep" : 0,
+        "start" : 7.8539816339744828,
+        "title" : "Sound"
+      },
+      {
+        "end" : 9.4247779607693793,
+        "pageStep" : 1,
+        "start" : 8.9011791851710811,
+        "title" : "Next Page"
+      }
+    ],
+    [
+      {
+        "end" : 3.6651914291880918,
+        "pageStep" : -1,
+        "start" : 3.1415926535897931,
+        "title" : "Previous Page"
+      },
+      {
+        "end" : 4.7123889803846897,
+        "pageStep" : 0,
+        "start" : 3.6651914291880918,
+        "title" : "Mute"
+      },
+      {
+        "end" : 5.7595865315812871,
+        "pageStep" : 0,
+        "start" : 4.7123889803846897,
+        "title" : "Desktop"
+      },
+      {
+        "end" : 6.8067840827778845,
+        "pageStep" : 0,
+        "start" : 5.7595865315812871,
+        "title" : "Screenshot"
+      },
+      {
+        "end" : 7.8539816339744819,
+        "pageStep" : 0,
+        "start" : 6.8067840827778845,
+        "title" : "Emoji"
+      },
+      {
+        "end" : 8.9011791851710811,
+        "pageStep" : 0,
+        "start" : 7.8539816339744828,
+        "title" : "Lock"
+      },
+      {
+        "end" : 9.4247779607693793,
+        "pageStep" : 1,
+        "start" : 8.9011791851710811,
+        "title" : "Next Page"
+      }
+    ]
+  ],
+  "size" : 268
+}

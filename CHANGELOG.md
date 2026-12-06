@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.1
+
+- **Camera** and **Trackpad NumPad**: they grow out of the notch as one shape with it, with no gap or step at its edges, and move with it frame by frame while it widens or narrows for music or a timer.
+- **Camera** and **Trackpad NumPad**: open one while the other is out and the first tucks back into the notch, then comes back out when the second goes.
+- **Camera**: pinch or scroll over the picture to zoom while it's in the notch, and drag two fingers to look around.
+- **Notch**: the **Move menu bar icons out of the way** setting is gone.
+
 ## 0.7.0
 
 - **Camera** (beta): press ⌥⌘C, or pick **Camera** in the Quick Wheel, and your camera slides out of the notch, right under the lens, so you look at whoever you're talking to while you see yourself. It's as wide as the notch, and wider while the notch shows music or a timer.

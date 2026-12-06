@@ -1,0 +1,367 @@
+/* What Astryx's components don't draw: the film, the notch-shaped navigation, the screen the app's
+   pictures sit on, keycaps and the line figures. Colours, spacing and radii come from the theme. */
+
+@font-face {
+  font-family: 'Geist';
+  src: url('../../assets/fonts/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../../assets/fonts/GeistMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  background: var(--color-background-body);
+  scroll-behavior: smooth;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hairline-plate: var(--color-background-body);
+  --hairline-hi: #efe9de;
+  --hairline-edge: #aaa398;
+  --hairline-mid: #5e574d;
+  --hairline-lo: #2a2723;
+  --hairline-stroke: 0.9;
+}
+body { background: var(--color-background-body); color: var(--color-text-primary); font-family: var(--font-family-body); }
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+
+h1, h2 { letter-spacing: -0.025em; }
+h3 { letter-spacing: -0.01em; }
+b { font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
+.block { padding-block: 128px; scroll-margin-top: 32px; }
+.lede { max-width: 40rem; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.split > * { min-width: 0; }
+.split-wide { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+@media (max-width: 860px) {
+  .block { padding-block: 80px; }
+  .split { grid-template-columns: 1fr; gap: 40px; }
+}
+
+.skip {
+  position: fixed; left: 16px; top: 16px; z-index: 60; padding: 8px 12px;
+  background: var(--color-background-inverted); color: var(--color-background-body); border-radius: var(--radius-element);
+  transform: translateY(-200%); transition: transform 160ms var(--ease);
+}
+.skip:focus-visible { transform: none; }
+
+.meta { margin: 0; font: 400 13px/20px var(--font-family-code); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.meta a { color: var(--color-text-secondary); text-underline-offset: 3px; }
+.meta a:hover { color: var(--color-text-primary); }
+
+/* Keycaps: the page's one recurring detail, wherever a shortcut is named. */
+.keys { display: inline-flex; gap: 4px; vertical-align: 0.1em; }
+.keys kbd {
+  display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding-inline: 6px;
+  font: 500 13px/1 var(--font-family-body); color: var(--color-text-primary);
+  background: var(--color-background-muted); border-radius: 6px;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.45), inset 0 0 0 1px var(--color-border-emphasized);
+}
+
+/* The app's icons, drawn by it as black shapes. */
+.app-glyph { display: inline-block; flex: none; width: 18px; height: 18px; background: currentColor; }
+
+/* The navigation is a notch: black, flush with the top of the window, its lower corners round and
+   its upper ones curving out into the edge, as the real one does. */
+.notch-nav {
+  position: fixed; z-index: 40; top: 0; left: 0; right: 0; margin-inline: auto; width: max-content; max-width: calc(100% - 32px);
+  display: flex; align-items: center; gap: 24px; height: 48px; padding: 0 12px;
+  background: #000; border-radius: 0 0 18px 18px;
+  box-shadow: 0 0 0 1px rgb(239 233 222 / 0.06);
+  clip-path: inset(0 -12px -2px -12px);
+}
+.notch-nav::before, .notch-nav::after {
+  content: ''; position: absolute; top: 0; width: 12px; height: 12px;
+}
+.notch-nav::before { left: -12px; background: radial-gradient(circle at 0 100%, transparent 11.5px, #000 12px); }
+.notch-nav::after { right: -12px; background: radial-gradient(circle at 100% 100%, transparent 11.5px, #000 12px); }
+.notch-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: var(--font-weight-medium); font-size: 15px; }
+.notch-brand img { border-radius: 5px; }
+.notch-links { display: flex; gap: 4px; }
+.notch-links a {
+  padding: 6px 10px; border-radius: 8px; font-size: 14px; color: var(--color-text-secondary); text-decoration: none;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.notch-links a:hover { color: var(--color-text-primary); background: var(--color-overlay-hover); }
+@media (max-width: 720px) {
+  .notch-links { display: none; }
+  .notch-nav { gap: 16px; }
+}
+
+/* The film */
+.film { position: relative; background: #000; }
+.film::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 160px;
+  background: linear-gradient(#000, var(--color-background-body)); pointer-events: none;
+}
+.film-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.film-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.film-scrim { position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgb(0 0 0 / 0.75)); pointer-events: none; }
+.cap {
+  position: absolute; left: 50%; bottom: 72px; width: min(720px, calc(100% - 48px)); translate: -50% 0;
+  display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+  opacity: 0; pointer-events: none;
+}
+.cap[data-shown] { pointer-events: auto; }
+.cap p { margin: 0; text-shadow: 0 1px 12px rgb(0 0 0 / 0.6); }
+.cap-hero { top: 104px; bottom: auto; width: min(800px, calc(100% - 48px)); gap: 16px; opacity: 1; }
+.cap-hero p { max-width: 36rem; text-shadow: none; }
+.cap-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.cap-end { gap: 20px; }
+.film-progress { position: absolute; inset: auto 0 0; height: 2px; background: rgb(239 233 222 / 0.06); }
+.film-progress i { display: block; height: 100%; background: var(--color-accent); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 720px) {
+  .cap-hero { top: 72px; }
+  .cap:not(.cap-hero) { bottom: 40px; }
+}
+
+/* The top of a Mac's screen, in its own points: --pt is one of them. */
+.screen { margin: 0; container-type: inline-size; }
+.screen-glass {
+  --pt: calc(100cqw / var(--view-w));
+  position: relative; aspect-ratio: var(--view-w) / var(--view-h); overflow: hidden;
+  border-radius: calc(18 * var(--pt)) calc(18 * var(--pt)) 0 0;
+  background-color: #2a1020; background-position: calc(var(--x0) * var(--pt) * -1) 0; background-size: calc(1728 * var(--pt)) auto; background-repeat: no-repeat;
+  box-shadow: 0 0 0 calc(10 * var(--pt)) #060607, 0 0 0 calc(10 * var(--pt) + 1px) #3a3b3f;
+  -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent);
+  /* No bezel above: the notch meets the top edge, as it does on the Mac. */
+  margin: 0 calc(10 * var(--pt));
+}
+.screen-glass > * { position: absolute; }
+.menubar {
+  inset: 0 0 auto 0; height: calc(33 * var(--pt)); padding-inline: calc(14 * var(--pt));
+  display: flex; align-items: center; justify-content: space-between;
+  color: #fff; font: 500 calc(13 * var(--pt)) / 1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  text-shadow: 0 0 calc(4 * var(--pt)) rgb(0 0 0 / 0.25);
+}
+.mb-left, .mb-right { display: flex; align-items: center; gap: calc(18 * var(--pt)); }
+.mb-left b { font-weight: 700; color: #fff; }
+.mb-right img { display: block; height: calc(15 * var(--pt)); width: auto; }
+.mb-right img.mb-battery { height: calc(13 * var(--pt)); }
+.mb-clock { white-space: nowrap; }
+/* Pictures come and go as they do on a Mac, on the app's own springs (spring.ts): out of the
+   notch's shape and back into it, sideways out of it for the bubbles beside it, or budding out of a
+   wheel's middle. --closed is the notch in the picture's own box. */
+.hw-notch { background: #000; border-radius: 0 0 calc(10 * var(--pt)) calc(10 * var(--pt)); }
+/* The notch's ears, as on the shut notch's own picture (notch-bubbles.png). */
+.hw-notch::before, .hw-notch::after {
+  content: ''; position: absolute; top: 0; width: calc(3.5 * var(--pt)); height: calc(3 * var(--pt));
+  background: radial-gradient(calc(3.5 * var(--pt)) calc(3 * var(--pt)) at 0 100%, transparent 86%, #000 100%);
+}
+.hw-notch::before { right: 100%; }
+.hw-notch::after { left: 100%; transform: scaleX(-1); }
+.pic { display: block; }
+.pic-body { position: relative; transform-origin: 50% 0; }
+/* The picture's own outline in solid black, still, under what's drawn in it: the shape the clip
+   opens is the app's black panel, so blurring and growing the contents never lets the wallpaper
+   show through a softened edge (a blur fades an element's edges to clear). */
+.pic-shape { position: absolute; inset: 0 auto auto 0; display: block; width: 100%; height: auto; filter: brightness(0); pointer-events: none; }
+.pic-body > img { display: block; width: 100%; height: auto; }
+.pic[data-kind='notch'][data-phase='in'] { animation: from-notch var(--spring-open-ms, 600ms) var(--spring-open, cubic-bezier(0.32, 1.12, 0.45, 1)) both; }
+.pic[data-kind='notch'][data-phase='out'] { animation: to-notch var(--spring-out-ms, 400ms) var(--spring-out, ease-in) both; }
+.pic[data-kind='bubble'][data-phase='in'] { animation: from-notch var(--spring-bubble-ms, 600ms) var(--spring-bubble, cubic-bezier(0.32, 1.12, 0.45, 1)) both; }
+.pic[data-kind='bubble'][data-phase='out'] { animation: to-notch var(--spring-out-ms, 400ms) var(--spring-out, ease-in) both; }
+/* clip-path alone, never alongside a transform: the two animating together can leave a sliver of
+   what's behind showing for a frame where the browser's clip and its transformed box disagree.
+   The rest state keeps a touch of radius at the top too, round like its other corners, instead of
+   meeting the menu bar at a hard right angle. */
+@keyframes from-notch {
+  from { clip-path: var(--closed); }
+  to { clip-path: var(--open); }
+}
+@keyframes to-notch {
+  from { clip-path: var(--open); }
+  to { clip-path: var(--closed); }
+}
+/* Where shape() is there, every shape is the notch's own (notchShape in Screen.tsx): small ears where
+   it meets the screen, its top above the screen so nothing there ever moves, and the black under
+   the picture's top row solid however it's scaled. */
+.pic { --closed: var(--closed-i); --open: inset(0 0 0 0 round calc(8 * var(--pt))); }
+/* It starts above the screen: while a picture's on its own layer (animating, or a playing video)
+   it sits at a fraction of a pixel, and a black that stopped at the screen's edge would let a sliver
+   of the wallpaper's edge row through. */
+.pic::before, .ln-open::before { content: ''; position: absolute; top: calc(-2 * var(--pt)); left: var(--solid, 0); right: var(--solid, 0); height: calc(6 * var(--pt)); background: #000; }
+.pic[data-kind='wheel']::before, .live-notch[data-look='glass'] .ln-open::before { display: none; }
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .pic { --closed: var(--closed-s); --open: var(--open-s); }
+}
+/* What's drawn inside blurs in and grows from the top as the shape opens, as the app's open
+   notch does (NotchRootView's openContentTransition), and blurs away as it shuts. The growing runs
+   on the shape's own spring, a step behind it in size, so the shape never outruns the picture
+   and shows a gap at its edge. Bubbles only blur: they're the notch's full height from the start. */
+.pic[data-kind='notch'][data-phase='in'] .pic-body { animation: grow-in var(--spring-open-ms, 600ms) var(--spring-open, ease-out) both, focus-in 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+.pic[data-kind='notch'][data-phase='out'] .pic-body { animation: grow-out var(--spring-out-ms, 400ms) var(--spring-out, ease-in) both, focus-out 120ms ease-in both; }
+.pic[data-kind='bubble'][data-phase='in'] .pic-body { animation: focus-in 220ms cubic-bezier(0.2, 0, 0, 1) 60ms both; }
+.pic[data-kind='bubble'][data-phase='out'] .pic-body { animation: focus-out 120ms ease-in both; }
+@keyframes grow-in { from { transform: scale(0.85); } }
+@keyframes grow-out { to { transform: scale(0.85); } }
+@keyframes focus-in { from { opacity: 0; filter: blur(calc(5 * var(--pt))); } }
+@keyframes focus-out { to { opacity: 0; filter: blur(calc(4 * var(--pt))); } }
+/* The wheel draws its own coming up and going away, frame by frame (Wheel.tsx): the real motion,
+   not a CSS stand-in, so no animation here. */
+@media (prefers-reduced-motion: reduce) { .pic:not([data-kind='wheel']), .pic-body { animation: none !important; } }
+
+/* What the picked module says rises in as the picture changes, line after line. */
+.module-text > * { animation: words-rise var(--spring-words-ms, 500ms) var(--spring-words, ease-out) both, words-focus 200ms cubic-bezier(0.2, 0, 0, 1) both; }
+.module-text > :nth-child(2) { animation-delay: 40ms; }
+.module-text > :nth-child(3) { animation-delay: 80ms; }
+@keyframes words-rise { from { transform: translateY(14px); } }
+@keyframes words-focus { from { opacity: 0; filter: blur(4px); } }
+@keyframes words { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .module-text > * { animation: none; } }
+
+/* The notch, live: it opens out of the notch's own shape, and shuts back into it. */
+.live-notch { inset: 0; transform-origin: 50% 0; }
+.live-notch > * { position: absolute; }
+/* Picked, what's beside the shut notch comes in; picked away, it goes, and an open notch shuts
+   back into its own shape first (Modules' pick), so the black never thins to show what's behind. */
+.live-notch[data-phase='in'] .ln-closed { animation: notch-module-in 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+.live-notch[data-phase='out'] .ln-closed { animation: notch-module-out 120ms ease-in both; }
+@keyframes notch-module-in { from { opacity: 0; } }
+@keyframes notch-module-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .live-notch[data-phase] .ln-closed { animation: none; } }
+.ln-closed { transition: opacity 160ms var(--ease) 100ms; }
+.ln-open {
+  aspect-ratio: 938 / 200; pointer-events: none;
+  clip-path: inset(0 40.14% 84% 40.14% round 0 0 calc(10 * var(--pt)) calc(10 * var(--pt)));
+  transition: clip-path var(--spring-close-ms, 520ms) var(--spring-close, cubic-bezier(0.32, 1.12, 0.45, 1));
+}
+.ln-open img {
+  position: absolute; inset: 0; width: 100%; opacity: 0; transform-origin: 50% 0; transform: scale(0.85); filter: blur(calc(4 * var(--pt)));
+  transition: opacity 140ms var(--ease), transform var(--spring-close-ms, 520ms) var(--spring-close, ease-out), filter 120ms ease-in;
+}
+.live-notch[data-open] .ln-open img[data-active] { opacity: 1; }
+/* Switching tabs while it's open crossfades on the app's card morph. */
+/* Open, what's inside grows on the shape's own spring and blurs in, as in the app; switching tabs
+   then crossfades quickly. */
+.live-notch[data-open] .ln-open img { transform: none; filter: none; transition: opacity 180ms var(--ease), transform var(--spring-open-ms, 600ms) var(--spring-open, ease-out), filter 220ms cubic-bezier(0.2, 0, 0, 1); }
+/* The black panel itself stays solid while its contents blur and grow in (see .pic-shape). Clear
+   glass has no solid panel to show, so there the contents only grow. */
+.ln-open img.ln-shape, .live-notch[data-open] .ln-open img.ln-shape { opacity: 1; transform: none; filter: brightness(0); transition: none; }
+.live-notch[data-look='glass'] .ln-shape { display: none; }
+.live-notch[data-look='glass'] .ln-open img { filter: none; }
+.live-notch[data-open] .ln-open { clip-path: inset(0 0 0 0); pointer-events: auto; transition: clip-path var(--spring-open-ms, 600ms) var(--spring-open, cubic-bezier(0.32, 1.12, 0.45, 1)); }
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .live-notch .ln-open { clip-path: var(--closed-s); }
+  .live-notch[data-open] .ln-open { clip-path: var(--open-s); }
+}
+.live-notch[data-open] .ln-closed { opacity: 0; transition-delay: 0s; }
+.ln-lens { position: absolute; top: 0; visibility: hidden; border-radius: 0 0 calc(20 * var(--pt)) calc(20 * var(--pt)); }
+.ln-rims { inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+.live-notch[data-look='glass'] .ln-lens { visibility: visible; }
+.live-notch[data-look='glass'] .ln-rims { display: block; }
+.ln-zone { z-index: 2; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 0 0 calc(12 * var(--pt)) calc(12 * var(--pt)); }
+.live-notch[data-open] .ln-zone { pointer-events: none; }
+.ln-zone:focus-visible { outline: 2px solid var(--focus-outline-color); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ln-open, .ln-open img { transition-duration: 1ms !important; } }
+
+/* The camera's live controls, drawn by PoppyDesk's CameraOverlay (CameraView.swift): size and
+   close on top, timer, flash, the shutter and more on the bottom, over the picture's own rounded
+   rect inside the rendered frame. Figures are the Swift view's own layout, at size 1, in the
+   screen's points, so they line up with the picture baked into camera-wave.webp without being
+   refitted by hand. The glass material doesn't render off-screen, so it's redrawn here in CSS. */
+.cam-controls {
+  position: absolute; left: calc(45.47 * var(--pt)); top: calc(35.75 * var(--pt));
+  width: calc(246.98 * var(--pt)); height: calc(185 * var(--pt)); border-radius: calc(18.5 * var(--pt));
+  overflow: hidden; padding: calc(7 * var(--pt)); display: flex; flex-direction: column;
+  color: #fff; pointer-events: none;
+}
+.cam-row { display: flex; align-items: center; justify-content: space-between; }
+/* The shutter sits dead in the middle, as in the app: timer and flash to its left, more to its right. */
+.cam-row-bottom { margin-top: auto; display: grid; grid-template-columns: 1fr auto 1fr; }
+.cam-group { display: flex; align-items: center; }
+.cam-more { justify-self: end; }
+.cam-btn, .cam-shutter, .cam-size {
+  flex: none; background: rgb(255 255 255 / 0.14); backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.18), 0 1px 3px rgb(0 0 0 / 0.25);
+}
+.cam-btn {
+  width: calc(28 * var(--pt)); height: calc(28 * var(--pt)); border-radius: 50%;
+  display: grid; place-items: center;
+}
+.cam-btn svg { width: calc(12 * var(--pt)); height: calc(12 * var(--pt)); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cam-flash { color: #fc3; margin-left: calc(6 * var(--pt)); }
+.cam-size {
+  display: flex; align-items: center; height: calc(28 * var(--pt)); border-radius: calc(14 * var(--pt));
+  padding-inline: calc(8 * var(--pt));
+}
+.cam-size i { display: grid; place-items: center; width: calc(12 * var(--pt)); height: calc(28 * var(--pt)); }
+.cam-size svg { width: calc(12 * var(--pt)); height: calc(12 * var(--pt)); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.cam-size-split { width: 0.5px !important; height: calc(14 * var(--pt)) !important; background: rgb(255 255 255 / 0.22); margin-inline: calc(8 * var(--pt)); }
+.cam-shutter {
+  width: calc(34 * var(--pt)); height: calc(34 * var(--pt)); border-radius: 50%;
+  background: transparent; box-shadow: inset 0 0 0 calc(2.5 * var(--pt)) #fff, 0 1px 4px rgb(0 0 0 / 0.35);
+  display: grid; place-items: center;
+}
+.cam-shutter::after { content: ''; width: calc(24 * var(--pt)); height: calc(24 * var(--pt)); border-radius: 50%; background: #fff; }
+.cam-more svg { fill: currentColor; stroke: none; }
+.pic[data-phase='out'] .cam-controls, .pic:not([data-phase='in']) .cam-controls { opacity: 0; }
+.pic[data-phase='in'] .cam-controls { animation: words 300ms var(--spring-morph, ease-out) 280ms both; }
+@media (prefers-reduced-motion: reduce) { .pic[data-phase='in'] .cam-controls { animation: none; } }
+
+.wheel { display: block; height: auto; }
+.wheel[data-pointing] { cursor: pointer; }
+
+/* Modules: a list beside the screen that shows the one picked. */
+.modules { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: start; }
+.module-pick { min-width: 0; }
+.module-view > :first-child { scroll-margin-top: 64px; }
+.module-list { position: sticky; top: 72px; }
+.module-list .app-glyph { color: var(--color-icon-secondary); }
+.module-list [aria-current='true'] .app-glyph { color: var(--color-icon-accent); }
+.beta { font: 400 12px/16px var(--font-family-code); color: var(--color-text-secondary); }
+.module-text { max-width: 40rem; min-height: 180px; }
+.module-text p { margin: 0; }
+.gesture { font: 400 13px/20px var(--font-family-code); color: var(--color-text-secondary); }
+@media (max-width: 960px) {
+  .modules { grid-template-columns: 1fr; gap: 24px; }
+  .module-pick { order: 2; }
+  .module-list { position: static; }
+  .module-view { order: 1; }
+}
+
+/* Privacy and install */
+.points { margin: 0; display: grid; gap: 4px; }
+.points dt { font-weight: var(--font-weight-medium); margin-top: 16px; }
+.points dt:first-child { margin-top: 0; }
+.points dd { margin: 0; color: var(--color-text-secondary); }
+.figure { margin: 0; max-width: 520px; width: 100%; justify-self: center; }
+.stays { position: relative; }
+.stays-read { position: absolute; top: 8px; right: 8px; min-height: 20px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.steps li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; color: var(--color-text-secondary); }
+.step-n {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  font: 500 13px/1 var(--font-family-code); color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 1px var(--color-border-emphasized);
+}
+.step-title { display: block; color: var(--color-text-primary); }
+.steps p { margin: 0; }
+
+/* The price */
+.get { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.get-icon { border-radius: 16px; display: block; }
+.price { padding-left: 48px; border-left: 1px solid var(--color-border); }
+.price p { margin: 0; }
+.price-figure { font-size: clamp(3rem, 6vw, 4.5rem); line-height: 1; font-weight: var(--font-weight-medium); letter-spacing: -0.03em; color: var(--color-text-accent); font-variant-numeric: tabular-nums; }
+.included { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--color-text-secondary); }
+.included li::before { content: '\2014'; color: var(--color-text-disabled); margin-right: 10px; }
+@media (max-width: 860px) {
+  .get { grid-template-columns: 1fr; gap: 40px; }
+  .price { padding-left: 0; padding-top: 32px; border-left: 0; border-top: 1px solid var(--color-border); }
+}
+
+.faq { max-width: 760px; }
+.faq p { margin: 0; padding-bottom: 16px; max-width: 40rem; }
+.faq .astryx-collapsible { border-bottom: 1px solid var(--color-border); padding-block: 8px; }
+
+.footer { padding-block: 40px 56px; border-top: 1px solid var(--color-border); }
+.credit { margin: 16px 0 0; max-width: 60rem; font-size: 12px; line-height: 18px; color: var(--color-text-disabled); }
+.credit a { color: inherit; }

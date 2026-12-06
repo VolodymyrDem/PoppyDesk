@@ -45,11 +45,13 @@ After that PoppyDesk updates itself.
 
 ## Website
 
-This repository also hosts the site. Its glass controls come from [glisse](https://github.com/0kzh/glisse), bundled with Preact into `assets/glisse.js`. To rebuild them after changing `web/islands.jsx`:
+This repository also hosts the site. The home page is built from `site/` with React and [Astryx](https://github.com/meta/astryx), its line figures come from [Hairline](https://github.com/lucasmarkes/hairline), and the build writes `index.html` and `app/` here, prerendered:
 
 ```sh
-cd web && npm install && npm run build
+cd site && npm install && npm run build
 ```
+
+The privacy, licence and 404 pages still use `style.css` and the [glisse](https://github.com/0kzh/glisse) controls in `assets/glisse.js`, built from `web/islands.jsx` with `cd web && npm install && npm run build`.
 
 ## License
 
