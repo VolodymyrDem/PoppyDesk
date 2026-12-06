@@ -8,7 +8,7 @@ import {resolve, extname} from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 
 // In development, the pictures, the film and the appcast come from the root as they will live.
-const types = {'.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.xml': 'application/xml', '.woff2': 'font/woff2'};
+const types = {'.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.xml': 'application/xml', '.woff2': 'font/woff2', '.mp4': 'video/mp4'};
 const serveRoot = {
   name: 'serve-root',
   configureServer(server) {
