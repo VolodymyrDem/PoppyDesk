@@ -43,10 +43,9 @@ const CUT = 7;
 export function Film({children, label}: {children: ReactNode; label: string}) {
   const section = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const barRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const film = section.current!, canvas = canvasRef.current!, bar = barRef.current!;
+    const film = section.current!, canvas = canvasRef.current!;
     const ctx = canvas.getContext('2d')!;
     const caps = [...film.querySelectorAll<HTMLElement>('[data-from]')];
     const hero = film.querySelector<HTMLElement>('[data-hero]')!;
@@ -175,7 +174,6 @@ export function Film({children, label}: {children: ReactNode; label: string}) {
         c.style.transform = `translateY(${(1 - o) * 12}px)`;
         c.toggleAttribute('data-shown', o > 0.5);
       }
-      bar.style.transform = `scaleX(${p})`;
     };
     const wake = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
     const onResize = () => { resize(); wake(); };
@@ -202,7 +200,6 @@ export function Film({children, label}: {children: ReactNode; label: string}) {
         <canvas ref={canvasRef} aria-hidden="true" />
         <div className="film-scrim" aria-hidden="true" />
         {children}
-        <div className="film-progress" aria-hidden="true"><i ref={barRef} /></div>
       </div>
     </section>
   );
