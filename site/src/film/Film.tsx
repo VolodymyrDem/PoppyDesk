@@ -76,19 +76,38 @@ export function Film({children, label}: {children: ReactNode; label: string}) {
     const KEEP = size === 'l' || size === 'ml' ? 40 : 64, BEHIND = 8;
     let alive = true;
 
-    // Every 64th first, then the ones between, so the whole film can be scrubbed early on.
-    const order: number[] = [], queued = new Set<number>();
-    for (const step of [64, 32, 16, 8, 4, 2, 1])
-      for (let i = 0; i < FRAMES; i += step) if (!queued.has(i)) { queued.add(i); order.push(i); }
+    // A sketch of the whole film first (every 64th, then 32nd, 16th), so it can be scrubbed early on;
+    // then every frame, nearest to where you are first, ahead the way you're going before behind.
+    const sketch: number[] = [], asked = new Set<number>();
+    for (const step of [64, 32, 16])
+      for (let i = 0; i < FRAMES; i += step) if (!asked.has(i)) { asked.add(i); sketch.push(i); }
+    asked.clear();
     let next = 0;
+    const pick = () => {
+      while (next < sketch.length) { const i = sketch[next++]; if (!asked.has(i)) return i; }
+      const c = Math.round(current);
+      for (let d = 0; d < FRAMES; d++) {
+        const ahead = c + dir * d, back = c - dir * (d >> 2);
+        if (ahead >= 0 && ahead < FRAMES && !asked.has(ahead)) return ahead;
+        if (back >= 0 && back < FRAMES && !asked.has(back)) return back;
+      }
+      return -1;
+    };
     const load = (): void => {
-      if (!alive || next >= order.length) return;
-      const i = order[next++];
+      if (!alive) return;
+      const i = pick();
+      if (i < 0) return;
+      asked.add(i);
       fetch(name(i)).then(r => (r.ok ? r.blob() : null)).then(b => {
         if (b) { blobs[i] = b; if (Math.abs(i - current) < KEEP) decode(); }
-      }).catch(() => {}).finally(load);
+        return true;
+      }).catch(() => false).then(ok => {
+        // One that failed is asked for again later, after a pause, rather than hammered or given up on.
+        if (ok) load(); else { asked.delete(i); setTimeout(load, 1000); }
+      });
     };
-    for (let k = 0; k < 6; k++) load();
+    // Frames are small and the server takes many at once, so the wait between them, not the bytes, sets the pace.
+    for (let n = 0; n < 12; n++) load();
 
     let target = 0, current = 0, drawn = -1, dirty = true, dir = 1, last = 0, speed = 0;
     // Neighbouring frames are only a few pixels apart, so when scrolling fast it may go past up to
