@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.2
+
+- **Camera**: the shortcut is now ⌥Space, one hand and no reach. If you set your own shortcut, it stays.
+
 ## 0.7.1
 
 - **Camera** and **Trackpad NumPad**: they grow out of the notch as one shape with it, with no gap or step at its edges, and move with it frame by frame while it widens or narrows for music or a timer.
